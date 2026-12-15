@@ -1,0 +1,32 @@
+# RM Music · Papelera
+#
+# Copia este bloque "papelera" dentro del docker-compose.yml donde ya tienes
+# Navidrome (debajo de "services:"), y ajusta las DOS rutas marcadas con <<<.
+# Deben ser las MISMAS carpetas de tu servidor que usa Navidrome.
+#
+# Luego:  docker compose up -d papelera
+
+services:
+  papelera:
+    image: python:3.12-alpine
+    container_name: rm-papelera
+    restart: unless-stopped
+    command: ["python", "-u", "/app/papelera.py"]
+    ports:
+      - "4534:4534"
+    environment:
+      # nombre del servicio de Navidrome en este mismo compose
+      NAVIDROME_URL: "http://navidrome:4533"
+      NAVIDROME_DB: "/navidrome-data/navidrome.db"
+      MUSIC_DIR: "/music"
+      TRASH_DIR: "/trash"
+      TRASH_DAYS: "30"
+      TZ: "America/Mexico_City"
+    volumes:
+      - ./papelera.py:/app/papelera.py:ro
+      # carpeta de música: igual que en Navidrome pero SIN ":ro"
+      - /ruta/a/tu/musica:/music                 # <<< la misma que Navidrome monta en /music
+      # datos de Navidrome (donde está navidrome.db)
+      - /ruta/a/navidrome/data:/navidrome-data   # <<< la misma que Navidrome monta en /data
+      # papelera: queda junto a este archivo, fuera de la biblioteca
+      - ./papelera:/trash

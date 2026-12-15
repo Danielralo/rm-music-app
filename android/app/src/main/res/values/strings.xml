@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ts_widget_desc">Prende o apaga Tailscale con un toque</string>
+</resources>
